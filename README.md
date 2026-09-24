@@ -26,3 +26,23 @@ pip install -r requirements.txt
 
 # 4. Iniciar servidor de desarrollo
 uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+## Diagrama de Arquitectura
+
+```mermaid
+graph TD
+    Client[Cliente / Swagger UI / App Web] -->|HTTP REST Request| API[Amazon EC2 - FastAPI App]
+    
+    subgraph FastAPI_App [Backend - SecureDocs]
+        API --> Evaluator[Evaluador Centralizado - evaluator.py]
+        
+        subgraph Motor_Seguridad [Motor de Seguridad Desacoplado]
+            Evaluator -->|Fase 1| RBAC[RBAC Engine - rbac_engine.py]
+            RBAC -->|Permitido| ABAC[ABAC Engine - abac_engine.py]
+            RBAC -->|Denegado| Audit[Modulo Auditoria]
+            ABAC -->|Evalúa 8 Políticas| Audit
+        end
+        
+        Audit -->|Graba Registro| DB[(Base de Datos DB_STORE)]
+        ABAC -->|Permitido| DB
+    end

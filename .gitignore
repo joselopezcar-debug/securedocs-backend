@@ -1,0 +1,49 @@
+# ==========================================
+# Entornos Virtuales y Dependencias
+# ==========================================
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ==========================================
+# Archivos de Caché y Compilación de Python
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# ==========================================
+# Secretos, Variables de Entorno y Llaves
+# ==========================================
+.env
+.env.*
+*.pem
+*.key
+*.pub
+secrets/
+id_rsa*
+
+# ==========================================
+# Configuración de IDEs y Editores
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# Logs y Datos Temporales
+# ==========================================
+*.log
+*.sqlite3
+*.db

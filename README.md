@@ -14,7 +14,7 @@ API REST desarrollada en Python FastAPI para la gestión segura de documentos em
 
 ```bash
 # 1. Clonar repositorio
-git clone [https://github.com/TU_USUARIO/securedocs-backend.git](https://github.com/TU_USUARIO/securedocs-backend.git)
+git clone https://github.com/joselopezcar-debug/securedocs-backend.git
 cd securedocs-backend
 
 # 2. Crear y activar entorno virtual
